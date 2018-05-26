@@ -21,6 +21,8 @@ Notes:
 
 Let's say hello:
 
+!["Hello, world!" screenshot](https://codeation.github.io/pages/images/helloworld.png)
+
 ```
 package main
 
