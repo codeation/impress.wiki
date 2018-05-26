@@ -17,6 +17,49 @@ Notes:
 - Limited use of other libraries (graphic, low-level or native)
 - Creating a application without form designer or hard-coded widgets (it can be separate libraries)
 
+## Examples
+
+Let's say hello:
+
+```
+package main
+
+import (
+	"github.com/codeation/impress"
+	"github.com/codeation/impress/bitmap"
+	"golang.org/x/image/font/gofont/goregular"
+	"log"
+)
+
+func main() {
+	a := impress.NewApplication()
+	a.Size(bitmap.NewRect(0, 0, 640, 480))
+
+	font, err := bitmap.NewFont(goregular.TTF, 15)
+	if err != nil {
+		log.Println(err)
+		return
+	}
+	defer font.Close()
+
+	w := a.NewWindow(bitmap.NewRect(0, 0, 640, 480), bitmap.NewColor(255, 255, 255))
+	w.Text("Hello, world!", font, bitmap.NewPoint(280, 225), bitmap.NewColor(0, 0, 0))
+	w.Line(bitmap.NewPoint(270, 230), bitmap.NewPoint(380, 230), bitmap.NewColor(255, 0, 0))
+	w.Show()
+
+	go func() {
+		for {
+			switch a.Event() {
+			case impress.DestroyEvent:
+				a.Quit()
+			}
+		}
+	}()
+
+	a.Main()
+}
+```
+
 ## Contributing
 
 First of all, welcome:
