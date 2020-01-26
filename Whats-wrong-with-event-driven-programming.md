@@ -1,5 +1,3 @@
-# Whats wrong with event-driven programming (EDP)
-
 The main problem is complexity. Hundreds of different methods for every occasion which needs to be redefined in order to slightly change the logic of the interface. For example, if you count something, first you inherit the class and add a new variable, in constructor or any other method you initialize it, and finally, you can write a function to increase the variable.
 
 Consequences of the complexity of EDP - this is a lot of widgets for any occasion. In addition, this is a lot of window properties (modal, clickable, disabled, etc, etc).
