@@ -4,4 +4,4 @@
 
 # Introduction
 
-[What is wrong with Event-Oriented Programming?](https://github.com/codeation/impress/wiki/Whats-wrong-with-event-driven-programming)
+[What wrong with Event-Oriented Programming?](https://github.com/codeation/impress/wiki/Whats-wrong-with-event-driven-programming)
