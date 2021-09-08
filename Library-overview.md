@@ -35,24 +35,3 @@ Typically, an application opens and closes many windows in a lifetime. `Drop` is
 In a real application, sizes and colors already exist inside the repository of styles and palettes. But in this review they are created as new.
 
 See [example](https://github.com/codeation/impress/blob/master/examples/simple/simple.go)
-
-# Actor
-
-In short, `Actor` is an interface that consumes user events. For some purpose, of course.
-
-[Action module](https://github.com/codeation/impress/tree/master/action) represents the simplest implementation of the `Actor` interface. The first parameter of `NewAction` is the application. The second is the coordinates of the visible rectangle for a mouse click to activate the `Actor`. And the last parameter is a function to wait and respond to events. An example is here:
-
-```
-action.NewAction(app, impress.NewRect(0, 0, 320, 480), func() {
-    switch act.Event() {
-    case impress.KeyUp:
-        // do anything
-    case impress.DoneEvent:
-        return
-    }
-})
-```
-
-It is valuable that the `Actor` loop function can be goroutine, as in Action implimentation. In a large application, each interactive window can implement its own `Actor` interface to connect the user with separate part of a complex GUI.
-
-See [action example](https://github.com/codeation/impress/blob/master/examples/actions/actions.go)
