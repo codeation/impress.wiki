@@ -9,7 +9,7 @@ app := impress.NewApplication(image.Rect(0, 0, 640, 480), "Main")
 defer app.Close()
 ```
 
-Where `image.Rect()` is a rectangle with the coordinates of the upper left corner (x = 0, y = 0) and the bottom right corner (x = 640, x = 480). As usual, x points a column in pixels (from left to right), and y points a row (from top to bottom).
+Where `image.Rect()` is a rectangle with the coordinates of the upper left corner (x = 0, y = 0) and the bottom right corner (x = 640, y = 480). As usual, x points a column in pixels (from left to right), and y points a row (from top to bottom).
 
 One more thing. We need to wait until the user destroy something in our application:
 
