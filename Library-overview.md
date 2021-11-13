@@ -5,26 +5,31 @@ First of all, this is a GUI application library, so we need an `Application` str
 Typically, a desktop application requires screen space and a title. The simplest way to create an application and close it after all is:
 
 ```
-app := impress.NewApplication(impress.NewRect(0, 0, 640, 480), "Main")
+app := impress.NewApplication(image.Rect(0, 0, 640, 480), "Main")
 defer app.Close()
 ```
 
-Where `impress.NewRect()` is a rectangle with the coordinates of the upper left corner and size (x = 0, y = 0, width = 640, height = 480). As usual, x points a column in pixels (from left to right), and y points a row (from top to bottom).
+Where `image.Rect()` is a rectangle with the coordinates of the upper left corner (x = 0, y = 0) and the bottom right corner (x = 640, x = 480). As usual, x points a column in pixels (from left to right), and y points a row (from top to bottom).
 
-One more thing. We need to wait until the user does something in our application:
+One more thing. We need to wait until the user destroy something in our application:
 
 ```
-app.Wait()
+for {
+	action := <-app.Chan()
+	if action == event.DestroyEvent || action == event.KeyExit {
+		break
+	}
+}
 ```
 
-By default, the `Wait()` method waits until the user closes the application.
+Where `action := <-app.Chan()` is a mouse action, or keyboard action, or other.
 
 # Window
 
 Even if you don't like windows, you usually need a white place for drawing. The `CreateWindow()` parameters are the size and background color, for example:
 
 ```
-w := app.CreateWindow(impress.NewRect(0, 0, 320, 480), impress.NewColor(255, 255, 255))
+w := app.CreateWindow(image.Rect(0, 0, 320, 480), color.RGBA{255, 255, 255, 0})
 defer w.Drop()
 ```
 
