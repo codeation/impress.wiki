@@ -1,3 +1,11 @@
+From [Wikipedia](https://en.wikipedia.org/wiki/Event-driven_programming):
+
+- Event-driven Programming (EDP) is a programming paradigm.
+- In an event-driven application, there is generally a main loop that listens for events and then triggers a callback function when one of those events is detected. 
+- The first step in developing an event-driven program is to write a series of subroutines, or methods.
+
+What is going wrong?
+
 The main problem is complexity. Hundreds of different methods for every occasion which needs to be redefined in order to slightly change the logic of the interface. For example, if you count something, first you inherit the class and add a new variable, in constructor or any other method you initialize it, and finally, you can write a function to increase the variable.
 
 Consequences of the complexity of EDP - this is a lot of widgets for any occasion. In addition, this is a lot of window properties (modal, clickable, disabled, etc, etc).
