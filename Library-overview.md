@@ -13,13 +13,13 @@ Where `image.Rect()` is a rectangle with the coordinates of the upper left corne
 
 `app.Close()` at the end will hide the application window and do something under the hood.
 
-The `app.Sync()` should complete the sequence of drawing calls.
+The `app.Sync()` should finalize draw calls.
 
 ```
 app.Sync()
 ```
 
-One more thing. We need to wait until the user destroy something in our application:
+One more thing. We need to wait until the user destroy something in an application:
 
 ```
 for {
@@ -41,11 +41,11 @@ w := app.NewWindow(image.Rect(0, 0, 320, 480), color.RGBA{255, 255, 255, 0})
 defer w.Drop()
 ```
 
-First `image.Rect` is a place within an application borders. `color.RGBA` are RGB values, as always 0..255 each.
+First `image.Rect` is a place within an application borders. Values of `color.RGBA` are RGB, as always 0..255 each.
 
 Typically, an application opens and closes many windows in a lifetime. `w.Drop()` is necessary to hide the window and release its resources.
 
-In a real application, sizes and colors already exist inside the repository of styles and palettes. But in this review they are created as new.
+In a real application, sizes and colors already exist inside the styles and palettes config. But in this example they are created as new.
 
 See [example](https://github.com/codeation/impress/blob/master/examples/simple/simple.go)
 
@@ -56,49 +56,49 @@ GUI application receives events. An event can change the state of an application
 In general, the event loop looks like this:
 
 ```
-	for {
-		action := <- app.Chan()
-		if isExitAppAction(action) {
-			return
-		}
-
-		changeAppState(action)
-
-		if len(app.Chan()) == 0 {
-			redrawAppState()
-			app.Sync()
-		}
+for {
+	action := <- app.Chan()
+	if isExitAppAction(action) {
+		return
 	}
+
+	changeAppState(action)
+
+	if len(app.Chan()) == 0 {
+		redrawAppState()
+		app.Sync()
+	}
+}
 ```
 
 The event loop continues forever until the user closes the application. `isExitAppAction(action)` is place to check if the event caused the application to quit immediately.
 
 If the application continues to run, then it's time to change the application's state in `changeAppState(action)`. The state of the application may remain the same if it is a useless event.
 
-`len(app.Chan()) == 0` checks if a new event has arrived. There is no need to draw every intermediate state of the application if there is a next event. It is enough to draw the last state in the case when the user quickly types a lot of characters.
+`len(app.Chan()) == 0` checks if a new event has arrived. There is no need to draw every intermediate state of the application if there is a new event. It is ok to draw the last state in the case when the user quickly types a lot of characters.
 
-Inside `redrawAppState()` only changed windows should be redrawn. No redraws are required as long as the state of the application remains the same. 
+Inside `redrawAppState()` application windows must be redrawn. No redraws are required as long as the state of the application remains the same.
 
-The `app.Sync()` should complete the sequence of drawing calls. Last draw calls will wait forever in the buffer without `app.Sync()`.
+The `app.Sync()` should finalize the sequence of drawing calls. Last draw calls will wait forever in library buffers without `app.Sync()`.
 
 # Drawing
 
-A window is created to draw something to inform the user. The contents of the window will change from time to time.
+A window is created to draw something to inform the user. The contents of the window may change from time to time.
 
 To clear the previous contents of a window, call the `Clear()` method.
 
-You can draw lines, rectangles, text strings or images. The element is drawn on top of the previous ones, use the correct drawing order.
+You can draw lines, solid rectangles, text strings or images. The element is drawn on top of the previous ones, keep the correct drawing order.
 
-The font for drawing a text string must be opened before and destroyed after everything. Font attributes such as font family, height, or weight can be specified on opening.
+The font for drawing a text string must be opened before and destroyed after everything. Font attributes such as font family, height can be specified on opening. JSON with font parameters depends on the platform. The config file is a perfect place for font options like `{"family": "Sans", "style": "italic", "variant": "normal", "weight": "bold", "stretch": "condensed"}`.
 
-The image to draw image must be opened before and destroyed after. Since an image takes up a lot of memory space, destroy unused images as soon as possible.
+The image to draw image must be opened before and destroyed after. Since an image takes up a lot of memory, destroy unused image as soon as possible.
 
-To make a new content visible, call `Show()` method after drawing.
+To make the content visible, call the `Show()` method after the window's content is ready.
 
 There is no need to touch the contents of the window if the drawing should be the same.
 
 To change window position, call `Size()` method. This call does not change the contents of the window.
 
-The created window is drawn on top of previous windows. To move any window on top, call the Raise() method. This call does not change the contents of the window.
+The created window is drawn on top of previous windows. To move any window on top, call the `Raise()` method. This call does not change the contents of the window.
 
 See [examples folders](https://github.com/codeation/impress/blob/master/examples/) and [documentation](https://pkg.go.dev/github.com/codeation/impress).
