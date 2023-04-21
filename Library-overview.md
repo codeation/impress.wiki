@@ -1,15 +1,16 @@
 # Application
 
-`impress.Application` is the basic struct of GUI application. It's a borders of the main window, a source of events from a user, and something under the hood.
+`impress.Application` is the basic struct of GUI application. It's an edges of the main rectangle, a source of events from a user, and something under the hood.
 
-To create application `impress.Application` and close it after all:
+
+To create application `impress.Application` and close it:
 
 ```
 app := impress.NewApplication(image.Rect(0, 0, 640, 480), "Main")
 defer app.Close()
 ```
 
-`image.Rect()` is a coordinates of the main window. A rectangle contains the upper left corner (x = 0, y = 0) and the bottom right corner (x = 640, y = 480) coordinates. `x` points a column in pixels (from left to right), and `y` points a row (from top to bottom). The "Main" string is a window title.
+`image.Rect()` is a coordinates of the main window. A rectangle contains the upper left corner (x = 0, y = 0) and the bottom right corner (x = 640, y = 480) coordinates. `x` points to a column in pixels (from left to right), and `y` points to a row (from top to bottom). The "Main" string is a window title.
 
 `app.Close()` at the end will hide the application window and do something else.
 
@@ -30,7 +31,7 @@ for {
 }
 ```
 
-Where `action := <-app.Chan()` is a event like a mouse action, keyboard action, etc. `app.Chan()` func returns an event channel, by the way.
+Where `action := <-app.Chan()` is an event like a mouse action, keyboard action, etc. `app.Chan()` func returns an event channel, by the way.
 
 # Window
 
@@ -41,17 +42,17 @@ w := app.NewWindow(image.Rect(0, 0, 320, 480), color.RGBA{255, 255, 255, 0})
 defer w.Drop()
 ```
 
-First `image.Rect` is a place within an application borders. Values of `color.RGBA` are RGB, as always 0..255 each.
+First `image.Rect` is a place within an application bounds. Values of `color.RGBA` are RGB, as always 0..255 each.
 
 Typically, an application opens and closes many windows in a lifetime. `w.Drop()` is necessary to hide the window and release its resources.
 
-In a real application, sizes and colors already exist inside the styles and palettes config. But in this example they are created as new.
+In a real application, sizes and colors already exist inside the styles and palettes config. But in this example, they are created as new.
 
-See [example](https://github.com/codeation/impress/blob/master/examples/simple/simple.go)
+See [example](https://github.com/codeation/impress/blob/master/examples/simple/simple.go).
 
 # Event loop
 
-GUI application receives events. An event can change the state of an application. The application redraws its state to keep user in touch. And again and again.
+GUI application receives events. An event can change the state of an application. The application redraws its state to keep user in touch. And again, and again.
 
 In general, the event loop looks like this:
 
@@ -77,7 +78,7 @@ If the application continues to run, then it's time to change the application's 
 
 `len(app.Chan()) == 0` checks if a new event has arrived. There is no need to draw every intermediate state of the application if there is a new event. It is ok to draw the last state in the case when the user quickly types a lot of characters.
 
-Inside `redrawAppState()` application windows must be redrawn. No redraws are required as long as the state of the application remains the same.
+Inside `redrawAppState()` application windows must be redrawn. No redraws are required if the state of the application remains the same.
 
 The `app.Sync()` should finalize the sequence of drawing calls. Last draw calls will wait forever in library buffers without `app.Sync()`.
 
@@ -91,7 +92,7 @@ You can draw lines, solid rectangles, text strings or images. The element is dra
 
 The font for drawing a text string must be opened before and destroyed after everything. Font attributes such as font family, height can be specified on opening. JSON with font parameters depends on the platform. The config file is a perfect place for font options like `{"family": "Sans", "style": "italic", "variant": "normal", "weight": "bold", "stretch": "condensed"}`.
 
-The image to draw image must be opened before and destroyed after. Since an image takes up a lot of memory, destroy unused image as soon as possible.
+The image to draw image must be opened before and destroyed after. Since an image takes up a lot of memory, destroy unused images as soon as possible.
 
 To make the content visible, call the `Show()` method after the window's content is ready.
 
